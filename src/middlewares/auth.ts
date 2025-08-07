@@ -17,13 +17,19 @@ export const authMiddleware = async (
 ): Promise<void> => {
   try {
     const token = JwtUtil.extractTokenFromHeader(req.headers.authorization);
+    const apikey = req.headers['x-api-key'];
+
+    if (!token && !apikey) {
+      throw new UnauthorizedError('No token or API key provided');
+    }
+
     const decoded = JwtUtil.verifyToken(token);
     
     // Verify user still exists
     const userService = new UserService();
     const user = await userService.findById(decoded.id);
     
-    if (!user) {
+    if (!user || apikey != process.env.BACKEND_API_KEY) {
       throw new UnauthorizedError('User no longer exists');
     }
 

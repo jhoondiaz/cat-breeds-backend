@@ -29,12 +29,7 @@ export class ImageController {
 
       const images = await this.imageService.getImagesByBreedId(breedId.trim(), limit);
       
-      res.status(200).json(
-        ResponseUtil.success(
-          images, 
-          `Retrieved ${images.length} images for breed "${breedId}"`
-        )
-      );
+      res.status(200).json(images);
     } catch (error) {
       next(error);
     }
@@ -61,9 +56,7 @@ export class ImageController {
         return;
       }
 
-      res.status(200).json(
-        ResponseUtil.success(image, 'Image retrieved successfully')
-      );
+      res.status(200).json(image);
     } catch (error) {
       next(error);
     }
@@ -84,10 +77,7 @@ export class ImageController {
       const images = await this.imageService.getRandomImages(limit);
       
       res.status(200).json(
-        ResponseUtil.success(
-          images, 
-          `Retrieved ${images.length} random cat images`
-        )
+        ResponseUtil.success(images)
       );
     } catch (error) {
       next(error);

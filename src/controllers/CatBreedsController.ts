@@ -28,7 +28,7 @@ export class CatBreedsController {
       }
 
       res.status(200).json(
-        ResponseUtil.success(breeds, 'Cat breeds retrieved successfully')
+        breeds
       );
     } catch (error) {
       next(error);
@@ -50,7 +50,7 @@ export class CatBreedsController {
       const breed = await this.catBreedsService.getBreedById(breed_id);
       
       res.status(200).json(
-        ResponseUtil.success(breed, 'Cat breed retrieved successfully')
+        breed
       );
     } catch (error) {
       next(error);
@@ -71,12 +71,7 @@ export class CatBreedsController {
 
       const breeds = await this.catBreedsService.searchBreeds(query.trim());
       
-      res.status(200).json(
-        ResponseUtil.success(
-          breeds, 
-          `Found ${breeds.length} cat breeds matching "${query}"`
-        )
-      );
+      res.status(200).json(breeds);
     } catch (error) {
       next(error);
     }
@@ -99,7 +94,7 @@ export class CatBreedsController {
       const randomBreeds = shuffled.slice(0, limit);
       
       res.status(200).json(
-        ResponseUtil.success(randomBreeds, `Retrieved ${randomBreeds.length} random cat breeds`)
+        randomBreeds
       );
     } catch (error) {
       next(error);
